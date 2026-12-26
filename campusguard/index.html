@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KNUST CampusGuard app</title>
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Atkinson Hyperlegible','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:#0E1B2C;background:#E3E9EF;font-size:16px;line-height:1.35}
+button{font-family:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.sw{background:#fff;border-bottom:1px solid #D5DEE7;padding:8px 14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px;color:#33465B}
+.sw button{border:1px solid #8396AB;background:#fff;border-radius:20px;padding:6px 14px;font-size:14px;cursor:pointer}
+.sw button.on{background:#0E1B2C;color:#fff;border-color:#0E1B2C;font-weight:700}
+.demo{background:#FFF3D6;color:#5C3A00;font-size:13px;padding:6px 14px}
+.phone{max-width:430px;margin:0 auto;background:#F2F5F8;min-height:780px;display:flex;flex-direction:column}
+@media (min-width:600px){.phone{margin:16px auto;border-radius:24px;border:1px solid #C5D1DC;overflow:hidden;min-height:820px}}
+.px{padding:0 20px}
+.top{padding:20px 20px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.top h1{margin:0;font-size:20px}
+.locpill{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #D5DEE7;border-radius:20px;padding:6px 12px;font-size:14px;color:#0B6E6E;cursor:pointer}
+.locpill.off{color:#8A5A00}
+.sosw{padding:8px 20px 0;display:flex;flex-direction:column;align-items:center;gap:14px}
+.sos{width:325px;max-width:84vw;height:205px;border-radius:50%;background:#C8102E;color:#fff;border:0;font-size:56px;font-weight:700;box-shadow:0 0 0 12px #F6D3D8,0 0 0 24px #FBE9EC;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+.sosw p{margin:12px 0 0;font-size:16px;text-align:center;color:#33465B;max-width:300px}
+h2.s{margin:0 0 10px;font-size:17px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{background:#fff;border:1px solid #D5DEE7;border-radius:12px;padding:14px;display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px;font-weight:700;cursor:pointer;text-align:left}
+.tile.wide{grid-column:span 2}
+.row{background:#fff;border:1px solid #D5DEE7;border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:10px;font-size:15px;color:#33465B;width:100%;text-align:left;cursor:pointer}
+.navb{margin-top:auto;background:#fff;border-top:1px solid #D5DEE7;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:8px 12px 14px;text-align:center;font-size:14px}
+.navb button{background:none;border:0;padding:8px;min-height:44px;color:#33465B;font-size:14px;cursor:pointer;position:relative}
+.navb button.on{font-weight:700;color:#C8102E}
+.dot{position:absolute;top:6px;margin-left:4px;width:9px;height:9px;border-radius:50%;background:#C8102E}
+.back{width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid #D5DEE7;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.pg{padding:18px 20px 10px;display:flex;align-items:center;gap:12px}.pg h1{margin:0;font-size:22px}
+.chip2{border-radius:22px;padding:10px 16px;font-size:15px;border:1px solid #8396AB;background:#fff;cursor:pointer}
+.chip2.on{background:#C8102E;border-color:#C8102E;color:#fff;font-weight:700}
+.chip2.dash{border-style:dashed}.chip2.ink.on{background:#0E1B2C;border-color:#0E1B2C}
+.in,.ta,.slc{width:100%;border:1px solid #8396AB;border-radius:10px;padding:0 14px;font:inherit;font-weight:400;background:#fff;color:#0E1B2C}
+.in,.slc{height:48px}.ta{height:112px;padding:12px 14px;resize:none}
+.fl{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:700}
+.btn{height:52px;border-radius:10px;border:0;font-size:17px;font-weight:700;width:100%;display:flex;align-items:center;justify-content:center;cursor:pointer;text-align:center;padding:0 10px}
+.btn.red{background:#C8102E;color:#fff;height:56px;border-radius:12px;font-size:18px}.btn.ink{background:#0E1B2C;color:#fff}
+.btn.teal{background:#0B6E6E;color:#fff}.btn.out{background:#fff;border:2px solid #0E1B2C}.btn.outr{background:#fff;border:2px solid #C8102E;color:#8F0B22}
+.btn.sm{height:46px;font-size:15px}
+.teal-note{background:#E4F1F1;color:#064F4F;border-radius:12px;padding:12px 14px;font-size:15px;display:flex;gap:10px;align-items:center}
+.amb-note{background:#FFE9B8;color:#5C3A00;border-radius:12px;padding:12px 14px;font-size:15px}
+.chk{display:flex;align-items:center;gap:12px;font-size:15px;min-height:44px}.chk input{width:22px;height:22px;accent-color:#0E1B2C}
+.card{background:#fff;border:1px solid #D5DEE7;border-radius:12px;padding:14px}
+.rh{background:#C8102E;color:#fff;padding:20px 20px 16px}.rh.ok{background:#0B6E6E}.rh.am{background:#8A5A00}
+.rh .k{font-size:15px;font-weight:700}.rh h1{margin:4px 0 0;font-size:26px}
+.bub{max-width:270px;border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.35;background:#fff;border:1px solid #D5DEE7}
+.bub.me{align-self:flex-end;background:#0E1B2C;color:#fff;border-color:#0E1B2C}
+.bub.sys{align-self:flex-start;background:transparent;border:0;color:#33465B;font-size:13px;font-style:italic;padding:0 4px;max-width:100%}
+.chat{display:flex;flex-direction:column;gap:8px;overflow:auto;max-height:230px}
+.send{width:48px;height:48px;border-radius:50%;background:#0E1B2C;border:0;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.map{border-radius:14px;overflow:hidden;border:1px solid #D5DEE7;background:#E9EFEA}
+.leg{display:flex;gap:16px;font-size:14px;color:#33465B;align-items:center;flex-wrap:wrap;margin-top:6px}
+.leg i{width:14px;height:14px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:-2px}
+.sbar{background:#0E1B2C;color:#fff;padding:14px 24px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+.sbar b{font-size:20px}.sbar span.l{font-weight:400;opacity:.8}
+.sbar .tabs{display:flex;flex-wrap:wrap;gap:20px;font-size:15px}
+.sbar .tabs button{background:none;border:0;color:#fff;font-size:15px;padding:0 0 2px;cursor:pointer;border-bottom:3px solid transparent}
+.sbar .tabs button.on{font-weight:700;border-bottom-color:#fff}
+.sp{background:#fff;color:#0E1B2C;border-radius:18px;padding:6px 14px;font-weight:700;font-size:15px}
+.staff{display:flex;flex-wrap:wrap;gap:16px;padding:16px 24px;align-items:flex-start}
+.col{display:flex;flex-direction:column;gap:10px}
+.q{background:#fff;border:1px solid #D5DEE7;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;cursor:pointer;text-align:left;width:100%}
+.q.sel{border:2px solid #C8102E;padding:11px 13px}.q.closed{opacity:.6}
+.q .t{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.q .d{font-size:14px;color:#33465B}
+.up{border-radius:12px;padding:3px 10px;font-size:13px;font-weight:700;white-space:nowrap}
+.up.h{background:#C8102E;color:#fff}.up.m{background:#FFE9B8;color:#5C3A00}.up.l{background:#DCEFEF;color:#064F4F}
+.tag{display:inline-block;border-radius:8px;padding:1px 8px;font-size:12px;background:#FFE9B8;color:#5C3A00;margin:2px 4px 0 0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stats div{background:#fff;border:1px solid #D5DEE7;border-radius:12px;padding:16px}.stats b{font-size:30px;display:block}.stats span{font-size:15px;color:#33465B}
+table{border-collapse:collapse;width:100%;min-width:480px}
+th{text-align:left;font-size:14px;color:#33465B;padding:10px 12px;border-bottom:1px solid #D5DEE7}
+td{font-size:15px;padding:10px 12px;border-bottom:1px solid #E6ECF2}
+.sc{padding:20px 24px;display:flex;flex-direction:column;gap:16px}
+.panel{background:#fff;border:1px solid #D5DEE7;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px;overflow-x:auto}
+.panel h2{margin:0;font-size:19px}
+.mut{font-size:14px;color:#33465B}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#0E1B2C;color:#fff;padding:10px 18px;border-radius:999px;font-size:15px;display:none;max-width:90%;z-index:9;text-align:center}
+</style>
+<div class="sw"><b style="color:#0E1B2C">Demo view</b><span id="swb" style="display:flex;gap:8px;flex-wrap:wrap"></span></div>
+<div class="demo">Demo with simulated people and responders. The "AI" uses simple rules so the logic is easy to explain. Nothing reaches real security.</div>
+<div id="app"></div><div id="toast"></div>
+<script>
+(function(){
+var KEY='campusguard_demo_v2',PKEY='cg2_profile',MKEY='cg2_my',UKEY='cg2_uid',AKEY='cg2_ack',NKEY='cg2_un';
+var mem={};
+function sget(k){try{return localStorage.getItem(k)}catch(e){return mem[k]||null}}
+function sset(k,v){try{localStorage.setItem(k,v)}catch(e){mem[k]=v}}
+function sdel(k){try{localStorage.removeItem(k)}catch(e){}delete mem[k]}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function $(id){return document.getElementById(id)}
+function now(){return Date.now()}
+function hhmm(t){var d=new Date(t);return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+function uid(){var u=sget(UKEY);if(!u){u='u'+Math.random().toString(36).slice(2,8);sset(UKEY,u)}return u}
+function bandOf(t){var h=new Date(t).getHours();return (h<6||h>=22)?'Night':(h>=17?'Evening':'Daytime')}
+
+var P={'Science Block':{x:.18,y:.24},'Library':{x:.54,y:.24},'Hostel A':{x:.86,y:.24},'Clinic':{x:.18,y:.74},'Main field':{x:.54,y:.74},'Main Gate':{x:.86,y:.74},'Unknown':{x:.54,y:.5}};
+var PLACE_LIST=['Science Block','Library','Hostel A','Clinic','Main field','Main Gate'];
+var LAY={
+ officer:{w:560,h:520,fs:15,m:20,rw:22,road:'M0 250H560M200 0V520M400 0V520',b:{'Science Block':[30,40,140,170],'Library':[230,40,140,170],'Hostel A':[430,40,100,170],'Clinic':[30,290,140,190],'Main field':[230,290,140,190],'Main Gate':[430,290,100,190]}},
+ hot:{w:640,h:420,fs:15,m:0,rw:20,road:'M0 200H640M230 0V420M450 0V420',b:{'Science Block':[30,30,170,140],'Library':[260,30,160,140],'Hostel A':[480,30,130,140],'Clinic':[30,230,170,160],'Main field':[260,230,160,160],'Main Gate':[480,230,130,160]}},
+ user:{w:350,h:190,fs:11,m:16,rw:14,road:'M0 95H350M125 0V190',b:{'Science Block':[20,20,90,60],'Library':[140,20,80,60],'Hostel A':[250,20,80,60],'Clinic':[20,110,95,60],'Main field':[150,110,80,60],'Main Gate':[250,110,80,60]}}
+};
+function seed(){
+  var rs=[['R1','Unit 1','security',.36,.5],['R2','Unit 2','security',.86,.5],['R3','Fire service','fire',.72,.5],['R4','Clinic team','medic',.36,.64]].map(function(a){
+    return {id:a[0],name:a[1],kind:a[2],bx:a[3],by:a[4],status:'Free',inc:null,sx:0,sy:0,tx:0,ty:0,startAt:0,arriveAt:0}});
+  var hist=[['Theft','Library',14,2,2],['Theft','Library',15,5,2],['Threat','Hostel A',22,3,4],['Threat','Hostel A',23,9,4],['Suspicious person','Hostel A',21,6,2],['Theft','Main Gate',19,4,2],['Medical','Main field',16,7,4],['Fire','Science Block',11,12,5],['Suspicious person','Main field',20,1,2],['Threat','Main field',22,8,4],['Medical','Clinic',9,10,3],['Theft','Hostel A',20,11,2],['Theft','Main Gate',23,13,2],['Threat','Main Gate',0,5,4],['Suspicious person','Main Gate',1,2,2]];
+  var incs=hist.map(function(h,i){var d=new Date();d.setDate(d.getDate()-h[3]);d.setHours(h[2],10,0,0);var t=d.getTime();
+    return {id:'INC-S'+('0'+(i+1)).slice(-2),type:h[0],sev:h[4],conf:.8,place:h[1],gps:null,reporter:{name:'Sample',kind:'Student',anon:false,uid:'seed'},reporters:['seed'],reports:1,text:'Sample record',status:'Resolved',flags:[],reasons:['Sample record'],suggestion:null,dispatch:null,msgs:[],created:t,updated:t+600000,firstResponseAt:t+(3+i%4)*60000,resolvedAt:t+1800000,sample:true}});
+  return {seq:0,incidents:incs,alerts:[],audit:[],responders:rs};
+}
+function load(){try{var s=JSON.parse(sget(KEY));if(s&&s.incidents)return s}catch(e){}return seed()}
+var S=load();
+function save(){sset(KEY,JSON.stringify(S))}
+window.addEventListener('storage',function(e){if(e.key===KEY){S=load();render()}});
+
+var ui={view:'app',screen:'login',cat:null,voice:false,photo:false,gps:null,bot:null,botOpen:false,locSheet:false,unlocked:{officer:false,control:false,hot:false},pinErr:false,sel:null,pick:false,cTab:'over',draft:null,msgEdited:false,preview:false,alertId:null,hBand:'Night',hType:'All types',hold:null,holdDone:false};
+try{var un=sessionStorage.getItem(NKEY);if(un)ui.unlocked=JSON.parse(un)}catch(e){}
+function profile(){var d={name:'',id:'',kind:'Student',signedIn:false,consent:true,place:'',notify:false,contact:''};try{return Object.assign(d,JSON.parse(sget(PKEY))||{})}catch(e){return d}}
+function saveProfile(p){sset(PKEY,JSON.stringify(p))}
+function toast(t){var n=$('toast');n.textContent=t;n.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(function(){n.style.display='none'},3200)}
+function log(actor,action,detail){S.audit.unshift({t:now(),actor:actor,action:action,detail:detail||''});if(S.audit.length>200)S.audit.length=200}
+function byId(id){return S.incidents.filter(function(i){return i.id===id})[0]}
+function isActive(i){return i.status!=='Resolved'&&i.status!=='False alarm'}
+function myInc(){return byId(sget(MKEY))}
+function urg(s){return s>=4?'High':s===3?'Medium':'Low'}
+function lab(i){return i.type==='Unspecified emergency'?'SOS':i.type}
+function falseish(i){return i.flags.indexOf('Possible false alarm or test')>-1||i.flags.indexOf('Cancelled by user')>-1}
+function ago(t){var m=Math.floor((now()-t)/60000);return m<1?'just now':m+' min ago'}
+
+/* ---------- AI (rule-based demo) ---------- */
+var RULES=[
+ {type:'Fire',base:5,re:/\b(fire|smoke|burning|burnt|flames?|explosion|sparks?)\b/i},
+ {type:'Medical',base:4,re:/\b(bleeding|blood|faint(ed|ing)?|collapsed?|unconscious|seizure|chest pain|can'?t breathe|not breathing|injur(ed|y)|hurt|sick|pain|fell)\b/i},
+ {type:'Threat',base:4,re:/\b(attack(ed|ing)?|assault(ed)?|rape|stab(bed|bing)?|weapon|knife|gun|robbed|robber|fight(ing)?|beat(ing|en)?|harass(ed|ing|ment)?|threat(en|ening|ened)?|following me|kidnap)\b/i},
+ {type:'Hazard',base:3,re:/\b(gas leak|leak(ing)?|flood(ing|ed)?|electric(al)?|live wire|spill|building collapse|accident|crash)\b/i},
+ {type:'Theft',base:2,re:/\b(stolen|theft|thief|steal(ing)?|pickpocket|break-?in|burglar(y)?)\b/i},
+ {type:'Suspicious person',base:2,re:/\b(suspicious|stranger|lurking|strange (man|person|people)|unknown (man|person)|loitering)\b/i}];
+var BOOST=/\b(spreading|trapped|several|many|multiple|unconscious|not breathing|can'?t breathe|weapon|knife|gun|heavy bleeding|children)\b/i;
+var FALSEW=/\b(test|testing|prank|joke|just kidding)\b/i;
+function triage(cat,text){
+  var reasons=[],flags=[],type=null,sev=0,conf=.3;
+  var hits=RULES.filter(function(r){return r.re.test(text)}).sort(function(a,b){return b.base-a.base});var top=hits[0];
+  if(cat){type=cat;var r=RULES.filter(function(x){return x.type===cat})[0];sev=r?r.base:3;conf=.6;reasons.push('You chose the category '+cat)}
+  if(top){
+    if(!type){type=top.type;sev=top.base;conf=.75;reasons.push('Words in the report point to '+top.type.toLowerCase())}
+    else if(top.type===type){conf=.9;reasons.push('The words in the report match the category')}
+    else{reasons.push('The report also mentions '+top.type.toLowerCase()+' words');flags.push('Category and text disagree');sev=Math.max(sev,top.base);conf=.55}
+  }
+  if(!type){type='Unspecified emergency';sev=4;conf=.4;reasons.push('SOS sent with no details, so it is treated as urgent until a person checks')}
+  if(BOOST.test(text)){sev=Math.min(5,sev+1);reasons.push('Wording suggests higher risk')}
+  if(FALSEW.test(text)){flags.push('Possible false alarm or test');reasons.push('The text looks like a test or a joke')}
+  return {type:type,sev:sev,conf:conf,reasons:reasons,flags:flags};
+}
+function findDup(type,place,u){
+  var t=now();
+  return S.incidents.filter(function(i){
+    if(!isActive(i)||i.sample)return false;
+    if(i.reporters.indexOf(u)>-1&&t-i.created<120000)return true;
+    var same=i.type===type||type==='Unspecified emergency'||i.type==='Unspecified emergency';
+    return place!=='Not shared'&&place!=='Unknown'&&i.place===place&&same&&t-i.created<900000;
+  })[0]||null;
+}
+function incPos(i){var p=P[i.place]||P.Unknown;var n=parseInt((String(i.id).match(/\d+/)||[0])[0],10);return {x:p.x+((n%3)-1)*.05,y:p.y-.1}}
+function respPos(r){
+  if(r.status==='En route'){var f=Math.max(0,Math.min(1,(now()-r.startAt)/(r.arriveAt-r.startAt)));return {x:r.sx+(r.tx-r.sx)*f,y:r.sy+(r.ty-r.sy)*f}}
+  if(r.status==='On scene')return {x:r.tx,y:r.ty};
+  return {x:r.bx,y:r.by};
+}
+function distM(a,b){return Math.hypot((a.x-b.x)*560,(a.y-b.y)*520)*1.4}
+function etaMin(a,b){return Math.max(1,Math.ceil(distM(a,b)/150))}
+var KINDN={security:'patrol unit',fire:'fire service',medic:'clinic team'};
+function suggest(inc){
+  var kinds=inc.type==='Fire'?['fire','security']:inc.type==='Medical'?['medic','security']:['security'];
+  var tp=incPos(inc),best=null;
+  for(var k=0;k<kinds.length&&!best;k++){
+    S.responders.filter(function(r){return r.kind===kinds[k]&&r.status==='Free'}).forEach(function(r){var d=distM(respPos(r),tp);if(!best||d<best.d)best={r:r,d:d}});
+  }
+  if(!best)return {responderId:null,eta:null,name:null,why:'No free unit. The officer must decide.'};
+  var eta=etaMin(respPos(best.r),tp);
+  return {responderId:best.r.id,eta:eta,name:best.r.name,why:'Send '+best.r.name+' (nearest free '+KINDN[best.r.kind]+', about '+eta+' min).'};
+}
+function submitAlert(cat,text,anon,extra){
+  extra=extra||{};var p=profile(),u=uid();
+  var place=p.consent?(p.place||'Unknown'):'Not shared';
+  var tri=triage(cat,text||'');
+  var dup=findDup(tri.type,place,u);
+  var name=anon?'Anonymous':(p.name||p.id||'Guest');
+  if(dup){
+    dup.reports++;if(dup.reporters.indexOf(u)<0)dup.reporters.push(u);
+    dup.sev=Math.max(dup.sev,tri.sev);dup.updated=now();
+    if(dup.flags.indexOf('Merged duplicate reports')<0)dup.flags.push('Merged duplicate reports');
+    dup.msgs.push({from:'system',text:'Another report was merged here ('+dup.reports+' reports).'+(text?' New note: '+text:''),t:now()});
+    log('AI','Merged duplicate',dup.id+' now has '+dup.reports+' reports');
+    sset(MKEY,dup.id);save();ui.screen='live';render();
+    toast('Your report was matched with an existing incident');return dup;
+  }
+  S.seq++;
+  var inc={id:'INC-'+('000'+S.seq).slice(-4),type:tri.type,sev:tri.sev,conf:tri.conf,place:place,gps:(p.consent&&ui.gps)?ui.gps:null,reporter:{name:name,kind:p.kind,anon:!!anon,uid:u},reporters:[u],reports:1,text:text||'',status:'New',flags:tri.flags.slice(),reasons:tri.reasons.slice(),suggestion:null,dispatch:null,msgs:[],created:now(),updated:now(),firstResponseAt:null,resolvedAt:null};
+  if(extra.photo)inc.reasons.push('A photo is attached. A real system would check it for smoke or danger (not built in this demo).');
+  if(extra.voice)inc.reasons.push('A voice note is attached. A real system would turn it into text (not built in this demo).');
+  if(place==='Not shared')inc.flags.push('Location not shared');
+  inc.suggestion=suggest(inc);
+  inc.msgs.push({from:'system',text:'Alert received at '+hhmm(inc.created)+'. Security has been notified.',t:now()});
+  if(p.notify){inc.msgs.push({from:'system',text:'Your emergency contact was notified (simulated).',t:now()});log('System','Emergency contact notified (simulated)',inc.id)}
+  S.incidents.unshift(inc);
+  log('User ('+(anon?'anonymous':name)+')','Alert sent',inc.id+' at '+place);
+  log('AI','Triage',inc.id+': '+inc.type+', urgency '+urg(inc.sev)+', confidence '+Math.round(inc.conf*100)+'%'+(inc.flags.length?' ['+inc.flags.join('; ')+']':''));
+  sset(MKEY,inc.id);save();ui.screen='live';render();return inc;
+}
+function dispatch(id,rid,override){
+  var inc=byId(id),r=S.responders.filter(function(x){return x.id===rid})[0];if(!inc||!r)return;
+  var sp=respPos(r),tp=incPos(inc),eta=etaMin(sp,tp);
+  r.status='En route';r.inc=id;r.sx=sp.x;r.sy=sp.y;r.tx=tp.x;r.ty=tp.y;r.startAt=now();r.arriveAt=now()+Math.max(8,eta*8)*1000;
+  inc.status='Dispatched';inc.updated=now();if(!inc.firstResponseAt)inc.firstResponseAt=now();
+  inc.dispatch={responderId:rid,eta:eta,override:!!override};
+  inc.msgs.push({from:'system',text:r.name+' is on the way. Estimated '+eta+' min.',t:now()});
+  log('Officer',override?'Override: sent '+r.name:'Accepted AI suggestion: sent '+r.name,inc.id);
+  ui.pick=false;save();render();
+}
+function resolve(id,status){
+  var inc=byId(id);if(!inc)return;
+  inc.status=status;inc.resolvedAt=now();inc.updated=now();
+  S.responders.forEach(function(r){if(r.inc===id){r.status='Free';r.inc=null}});
+  inc.msgs.push({from:'system',text:status==='Resolved'?'Incident resolved.':'Marked as a false alarm.',t:now()});
+  log('Officer','Closed as '+status,id);save();render();
+}
+function advance(){
+  var ch=false;
+  S.responders.forEach(function(r){if(r.status==='En route'&&now()>=r.arriveAt){r.status='On scene';var i=byId(r.inc);if(i&&isActive(i)){i.status='On scene';i.updated=now();i.msgs.push({from:'system',text:r.name+' has arrived.',t:now()})}ch=true}});
+  return ch;
+}
+function say(id,from,text){var i=byId(id);if(!i||!text.trim())return;i.msgs.push({from:from,text:text.trim(),t:now()});i.updated=now();log(from==='user'?'User':'Officer','Message',id);save();render()}
+
+/* ---------- campus alerts ---------- */
+var ATYPES=['Fire evacuation','Security threat: stay indoors','Hazard: avoid the area','All clear'];
+function defaultMsg(aud,type){
+  var pl=aud.indexOf('p:')===0?aud.slice(2):null,where=pl?('the '+pl):'campus';
+  if(type==='Fire evacuation')return 'Fire alert at '+where+'. Leave the building now by the nearest exit. Do not use the lifts. Go to the assembly point on the main field.';
+  if(type==='Security threat: stay indoors')return 'Security threat reported near '+where+'. Stay indoors, lock doors if you can, and wait for instructions.';
+  if(type==='Hazard: avoid the area')return 'Hazard reported at '+where+'. Avoid the area until further notice.';
+  return 'All clear. It is safe to return. Thank you for your patience.';
+}
+function delivered(a,p){return a.audience==='campus'||p.place===a.place}
+function acked(){try{return JSON.parse(sget(AKEY))||[]}catch(e){return []}}
+function pending(){var p=profile(),ak=acked();return S.alerts.filter(function(a){return now()-a.t<7200000&&ak.indexOf(a.id)<0&&delivered(a,p)})[0]||null}
+function ack(id){var a=acked();a.push(id);sset(AKEY,JSON.stringify(a))}
+
+/* ---------- maps ---------- */
+function campusMap(kind,o){
+  o=o||{};var L=LAY[kind],s='<svg viewBox="0 0 '+L.w+' '+L.h+'" width="100%" role="img" aria-label="'+esc(o.label||'Campus map')+'" style="display:block">';
+  if(o.heat)s+='<defs><radialGradient id="hot"><stop offset="0" stop-color="#C8102E" stop-opacity=".65"/><stop offset="1" stop-color="#C8102E" stop-opacity="0"/></radialGradient><radialGradient id="warm"><stop offset="0" stop-color="#D98A00" stop-opacity=".6"/><stop offset="1" stop-color="#D98A00" stop-opacity="0"/></radialGradient></defs>';
+  s+='<rect width="'+L.w+'" height="'+L.h+'" fill="#E9EFEA"/><path d="'+L.road+'" stroke="#fff" stroke-width="'+L.rw+'" fill="none"/>';
+  Object.keys(L.b).forEach(function(n){var b=L.b[n],field=n==='Main field',hl=o.highlight===n;
+    s+='<rect x="'+b[0]+'" y="'+b[1]+'" width="'+b[2]+'" height="'+b[3]+'" rx="8" fill="'+(hl?'#F6D3D8':field?'#C7E3CE':'#CFD9D2')+'"'+(hl?' stroke="#C8102E" stroke-width="2"':field?' stroke="#0B6E6E" stroke-width="2" stroke-dasharray="6 4"':'')+'/>';
+    var cx=b[0]+b[2]/2,cy=b[1]+b[3]/2+L.fs*.35;
+    s+='<text x="'+cx+'" y="'+cy+'" text-anchor="middle" font-size="'+L.fs+'" font-weight="'+(hl?700:400)+'" fill="'+(hl?'#7A0A1D':field?'#064F4F':'#33465B')+'">'+n+'</text>';
+    if(o.assembly&&field)s+='<text x="'+cx+'" y="'+(cy+L.fs+3)+'" text-anchor="middle" font-size="'+L.fs+'" font-weight="700" fill="#064F4F">Assembly point</text>';
+  });
+  if(o.evac){var a=L.b[o.evac],f=L.b['Main field'];if(a){var x1=a[0]+a[2]/2,y1=a[1]+a[3]-6,x2=f[0]+f[2]/2,y2=f[1]+10;s+='<path d="M'+x1+' '+y1+'V95H'+x2+'V'+y2+'" stroke="#0E1B2C" stroke-width="3" stroke-dasharray="7 5" fill="none"/><circle cx="'+x1+'" cy="'+y1+'" r="5" fill="#0B6E6E" stroke="#fff" stroke-width="2"/>'}}
+  if(o.heat){Object.keys(o.heat).forEach(function(n){var b=L.b[n];if(!b)return;var h=o.heat[n];s+='<circle cx="'+(b[0]+b[2]/2)+'" cy="'+(b[1]+b[3]/2)+'" r="'+((L.w/640)*(48+14*Math.min(h.n,5)))+'" fill="url(#'+(h.level==='high'?'hot':'warm')+')"/>'})}
+  var incs=o.incidents||[],rs=o.resp===false?[]:(o.respIds?S.responders.filter(function(r){return o.respIds.indexOf(r.id)>-1}):S.responders);
+  rs.forEach(function(r){if(r.status!=='En route'&&r.status!=='On scene')return;var i=byId(r.inc);if(!i||incs.indexOf(i)<0)return;var a=respPos(r),b=incPos(i);
+    s+='<path d="M'+(a.x*L.w)+' '+(a.y*L.h)+'H'+(b.x*L.w)+'V'+(b.y*L.h)+'" stroke="#0E1B2C" stroke-width="'+(L.w>400?4:3)+'" stroke-dasharray="9 6" fill="none"/>'});
+  incs.forEach(function(i){if(i.place==='Not shared')return;var p=incPos(i),x=p.x*L.w,y=p.y*L.h,c=i.sev>=4?'#C8102E':i.sev===3?'#D98A00':'#0B6E6E',r1=L.fs*.75,sel=o.sel===i.id;
+    s+='<circle cx="'+x+'" cy="'+y+'" r="'+(L.fs*1.7)+'" fill="'+c+'" opacity=".25"/><circle cx="'+x+'" cy="'+y+'" r="'+r1+'" fill="'+c+'" stroke="'+(sel?'#0E1B2C':'#fff')+'" stroke-width="3"/>'});
+  rs.forEach(function(r){var p=respPos(r),x=p.x*L.w,y=p.y*L.h,m=L.m;if(!m)return;var c=r.kind==='fire'?'#8F0B22':r.kind==='medic'?'#0B6E6E':'#0E1B2C';
+    s+='<rect x="'+(x-m/2)+'" y="'+(y-m/2)+'" width="'+m+'" height="'+m+'" rx="4" fill="'+c+'" stroke="#fff" stroke-width="2"/>';
+    if(o.names)s+='<text x="'+x+'" y="'+(y-m/2-5)+'" text-anchor="middle" font-size="13" font-weight="700" fill="'+c+'">'+esc(r.name)+'</text>'});
+  return s+'</svg>';
+}
+function mapFor(kind){
+  if(kind==='officer')return campusMap('officer',{incidents:S.incidents.filter(isActive),sel:ui.sel,names:true,label:'Campus map with active incidents and units'});
+  if(kind==='user'){var i=myInc();return campusMap('user',{incidents:i?[i]:[],respIds:i&&i.dispatch?[i.dispatch.responderId]:[],label:'Map showing your position and the responding unit'})}
+  return '';
+}
+
+/* ---------- icons ---------- */
+var IC={
+ pin:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+ fire:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/></svg>',
+ med:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0B6E6E" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+ shield:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E1B2C" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>',
+ user:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E1B2C" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg>',
+ warn:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8A5A00" stroke-width="2" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>',
+ chat:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B6E6E" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+ back:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E1B2C" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
+ mic:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+ cam:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
+ send:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"/></svg>'
+};
+
+/* ---------- community views ---------- */
+function navBar(cur){
+  var pd=pending();
+  return '<div class="navb"><button class="'+(cur==='home'?'on':'')+'" data-a="go" data-v="home">Home</button><button class="'+(cur==='report'?'on':'')+'" data-a="go" data-v="report">Report</button><button class="'+(cur==='alerts'?'on':'')+'" data-a="go" data-v="alerts">Alerts'+(pd?'<span class="dot"></span>':'')+'</button></div>';
+}
+function loginView(){
+  return '<div class="phone" style="padding:56px 24px 24px;gap:20px"><div style="display:flex;flex-direction:column;gap:8px"><div style="width:56px;height:56px;border-radius:14px;background:#C8102E;display:flex;align-items:center;justify-content:center"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></div><h1 style="margin:8px 0 0;font-size:30px">KNUST CampusGuard</h1><p style="margin:0;font-size:17px;color:#33465B">Sign in to report an emergency and get alerts for your area.</p></div>'
+   +'<div class="card" style="padding:20px;border-radius:14px;display:flex;flex-direction:column;gap:14px"><label class="fl">Index number or staff ID<input class="in" id="lid" type="text" placeholder="For example 1234567" autocomplete="off"></label><label class="fl">Password<input class="in" id="lpw" type="password" placeholder="Your password"></label><button class="btn ink" data-a="signin">Sign in</button><p class="mut" style="margin:0;text-align:center">Demo: any details work.</p></div>'
+   +'<div style="display:flex;flex-direction:column;gap:10px"><button class="btn out" data-a="guest">Continue as a guest</button><p class="mut" style="margin:0;text-align:center">For visitors and contractors. Guests can send an SOS and report incidents without an account.</p></div>'
+   +'<div class="teal-note" style="margin-top:auto;font-size:14px">Your location is shared only while an alert is active, and only with campus security and the responders sent to help.</div></div>';
+}
+function locSheet(p){
+  return '<div class="px" style="margin-bottom:10px"><div class="card" style="display:flex;flex-direction:column;gap:8px"><label class="chk"><input type="checkbox" id="pconsent"'+(p.consent?' checked':'')+'>Share my location with security while an alert is active</label>'
+   +'<label class="fl">Where I am<select class="slc" id="pplace"><option value="">Choose a place</option>'+PLACE_LIST.map(function(k){return '<option'+(p.place===k?' selected':'')+'>'+k+'</option>'}).join('')+'</select></label>'
+   +'<div style="display:flex;gap:10px;align-items:center"><button class="btn out sm" style="width:auto;padding:0 16px" data-a="gps">Use GPS</button><span class="mut">'+(ui.gps?'GPS captured ('+ui.gps.lat.toFixed(4)+', '+ui.gps.lng.toFixed(4)+')':'Optional')+'</span></div>'
+   +'<label class="chk"><input type="checkbox" id="pnotify"'+(p.notify?' checked':'')+'>Tell my emergency contact when I send an alert</label><input class="in" id="pcontact" type="text" value="'+esc(p.contact)+'" placeholder="Emergency contact (optional)">'
+   +'<button class="btn out sm" data-a="signout">Sign out</button></div></div>';
+}
+function homeView(){
+  var p=profile(),my=myInc(),ready=p.consent&&(p.place||ui.gps),h='<div class="phone">';
+  h+='<div class="top"><h1>KNUST CampusGuard</h1><button class="locpill'+(ready?'':' off')+'" data-a="locsheet">'+IC.pin+(ready?'Location ready':p.consent?'Choose your place':'Location off')+'</button></div>';
+  if(ui.locSheet)h+=locSheet(p);
+  if(my&&isActive(my))h+='<div class="px" style="margin-bottom:8px"><button class="btn red sm" data-a="go" data-v="live">Alert in progress. View status</button></div>';
+  h+='<div class="sosw"><button id="sosbtn" class="sos" aria-label="SOS. Press and hold for 3 seconds to alert campus security" oncontextmenu="return false">SOS</button><p>Press and hold for 3 seconds. Campus security sees your live location straight away.</p></div>';
+  h+='<div class="px" style="padding-top:20px"><h2 class="s">Or report what is happening</h2><div class="grid2">'
+   +'<button class="tile" data-a="report" data-v="Fire">'+IC.fire+'Fire</button><button class="tile" data-a="report" data-v="Medical">'+IC.med+'Medical</button>'
+   +'<button class="tile" data-a="report" data-v="Threat">'+IC.shield+'Threat or assault</button><button class="tile" data-a="report" data-v="Theft">'+IC.user+'Theft or suspect</button>'
+   +'<button class="tile wide" data-a="report" data-v="Hazard">'+IC.warn+'Accident or hazard (gas leak, flooding)</button></div></div>';
+  h+='<div class="px" style="padding-top:12px"><button class="row" data-a="botopen">'+IC.chat+'Ask the safety assistant: what should I do in a fire?</button>';
+  if(ui.botOpen){h+='<div class="card" style="margin-top:8px"><div style="display:flex;gap:8px"><input class="in" id="botIn" type="text" placeholder="Ask a safety question"><button class="btn ink" style="width:90px" data-a="bot">Ask</button></div>'+(ui.bot?'<p style="margin:10px 0 0"><b>You:</b> '+esc(ui.bot.q)+'<br><b>Assistant:</b> '+esc(ui.bot.a)+'</p><p class="mut" style="margin:6px 0 0">Demo answers. A real system would use campus-approved guidance.</p>':'<p class="mut" style="margin:8px 0 0">Try: fire, bleeding, someone following me, privacy.</p>')+'</div>'}
+  h+='</div><div style="height:12px"></div>'+navBar('home')+'</div>';
+  return h;
+}
+function reportView(){
+  var p=profile(),ready=p.consent;
+  var chips=['Fire','Medical','Threat','Theft','Hazard','Not sure'];
+  return '<div class="phone"><div class="pg"><button class="back" data-a="go" data-v="home" aria-label="Back to home">'+IC.back+'</button><h1>Report an incident</h1></div>'
+   +'<div class="px" style="display:flex;flex-direction:column;gap:16px;padding-top:6px"><div><div style="font-size:15px;font-weight:700;margin-bottom:8px">What kind of incident?</div><div style="display:flex;flex-wrap:wrap;gap:8px">'
+   +chips.map(function(c){var on=(c==='Not sure'?!ui.cat:ui.cat===c);return '<button class="chip2'+(on?' on':'')+(c==='Not sure'?' dash':'')+'" data-a="cat" data-v="'+c+'">'+c+'</button>'}).join('')+'</div></div>'
+   +'<label class="fl">What is happening?<textarea class="ta" id="desc" placeholder="Describe it in a few words, for example: smoke coming from the chemistry lab, second floor."></textarea></label>'
+   +'<div class="grid2"><button class="btn out" style="font-size:15px;height:52px;border-width:1px;border-color:#8396AB;border-radius:10px;gap:8px'+(ui.voice?';background:#E4F1F1':'')+'" data-a="voice">'+IC.mic+(ui.voice?'Voice note added':'Voice note')+'</button><button class="btn out" style="font-size:15px;height:52px;border-width:1px;border-color:#8396AB;border-radius:10px;gap:8px'+(ui.photo?';background:#E4F1F1':'')+'" data-a="photo">'+IC.cam+(ui.photo?'Photo added':'Add photo')+'</button></div>'
+   +(ready?'<div class="teal-note">'+IC.pin+'<span>Your location will be attached to this report.</span></div>':'<div class="amb-note">Location sharing is off, so security will not see where you are. Turn it on from the Home screen.</div>')
+   +'<label class="chk"><input type="checkbox" id="anon">Report anonymously (security will not see my name)</label>'
+   +'<p class="mut" style="margin:0">When you send, the system reads your report to set its urgency and choose the right responders. A person always reviews it. Voice notes and photos are only recorded in this demo.</p></div>'
+   +'<div style="margin-top:auto;padding:14px 20px 24px"><button class="btn red" data-a="send">Send report</button></div></div>';
+}
+function msgBubbles(i,me){return i.msgs.map(function(m){
+  if(m.from==='system')return '<div class="bub sys">'+esc(m.text)+'</div>';
+  var mine=m.from===me;return '<div class="bub'+(mine?' me':'')+'">'+(mine?'':'<b>'+(m.from==='officer'?'Security':'User')+'</b><br>')+esc(m.text)+'</div>'}).join('')}
+function liveView(){
+  var my=myInc(),p=profile();
+  if(!my)return '<div class="phone"><div class="pg"><button class="back" data-a="go" data-v="home" aria-label="Back to home">'+IC.back+'</button><h1>No active alert</h1></div><div class="px"><p class="mut">Send an SOS or a report from the Home screen.</p></div></div>';
+  var closed=!isActive(my),r=my.dispatch?S.responders.filter(function(x){return x.id===my.dispatch.responderId})[0]:null;
+  var head,sub,k='Alert sent',cls='';
+  if(closed){cls=' ok';k='Alert closed';head=my.status==='False alarm'?'Alert cancelled':'You are marked safe';sub='Thank you. You can close this screen.'}
+  else if(my.status==='New'){head='Security has your alert';sub='An officer is checking it now.'}
+  else if(my.status==='Dispatched'){head='Security is on the way';sub=r.name+' assigned. Arrives in about <b class="eta" data-arrive="'+r.arriveAt+'"></b>.'}
+  else{head='Security has arrived';sub=r?r.name+' is on scene.':''}
+  var h='<div class="phone"><div class="rh'+cls+'"><div class="k">'+k+'</div><h1>'+head+'</h1><div style="margin-top:6px;font-size:16px">'+sub+'</div></div>';
+  h+='<div class="px" style="padding-top:14px"><div class="map" data-map="user">'+mapFor('user')+'</div><div class="leg" style="margin-top:8px"><span><i style="background:#C8102E"></i>You</span><span><i style="background:#0E1B2C;border-radius:3px"></i>Responding unit</span></div>';
+  h+=(p.consent?'<div class="teal-note" style="margin-top:10px;font-size:14px;padding:9px 12px"><span style="width:10px;height:10px;border-radius:50%;background:#0B6E6E;display:inline-block"></span>Sharing your live location with campus security</div>':'<div class="amb-note" style="margin-top:10px;font-size:14px">Location not shared. Tell security where you are in the chat.</div>')+'</div>';
+  h+='<div class="px" style="padding-top:12px;display:flex;flex-direction:column;gap:8px;flex:1;min-height:0"><div class="chat" id="chatbox">'+msgBubbles(my,'user')+'</div>';
+  if(!closed)h+='<div style="display:flex;gap:8px;margin-top:auto"><input class="in" id="chatIn" type="text" placeholder="Message security" aria-label="Message security" style="border-radius:24px;padding:0 16px"><button class="send" data-a="usend" aria-label="Send">'+IC.send+'</button></div>';
+  h+='</div><div class="px" style="padding-top:12px;padding-bottom:22px">';
+  h+=closed?'<button class="btn teal" data-a="closemine">Done</button>':'<div class="grid2"><button class="btn out" data-a="call">Call security</button><button class="btn teal" data-a="safe">I am safe</button></div>';
+  return h+'</div></div>';
+}
+function alertsView(){
+  var p=profile(),list=S.alerts.filter(function(a){return delivered(a,p)}).slice(0,10);
+  return '<div class="phone"><div class="pg"><h1>Campus alerts</h1></div><div class="px" style="display:flex;flex-direction:column;gap:10px">'+(list.length?list.map(function(a){return '<button class="row" data-a="openalert" data-v="'+a.id+'" style="flex-direction:column;align-items:flex-start;gap:2px"><b style="color:#0E1B2C">'+esc(a.type)+(a.place?': '+esc(a.place):'')+'</b><span>'+hhmm(a.t)+' | '+esc(a.msg.slice(0,90))+'</span></button>'}).join(''):'<div class="card mut">No alerts right now. When the control room sends one, it appears here.</div>')+'</div><div style="height:12px"></div>'+navBar('alerts')+'</div>';
+}
+function massView(){
+  var a=S.alerts.filter(function(x){return x.id===ui.alertId})[0];
+  if(!a){ui.screen='home';return homeView()}
+  var fire=a.type==='Fire evacuation',ok=a.type==='All clear',am=a.type.indexOf('Hazard')===0;
+  var title=fire?'Fire alert: '+(a.place||'campus'):a.type.indexOf('Security')===0?'Security alert: stay indoors':am?'Hazard: avoid '+(a.place||'the area'):'All clear';
+  var h='<div class="phone"><div class="rh'+(ok?' ok':am?' am':'')+'" style="padding:28px 20px 20px"><div class="k">Alert from the control room, '+hhmm(a.t)+'</div><h1 style="font-size:32px;line-height:1.1;margin-top:6px">'+esc(title)+'</h1><p style="margin:10px 0 0;font-size:18px">'+esc(a.msg)+'</p></div>';
+  if(fire&&a.place&&a.place!=='Main field'){h+='<div class="px" style="padding-top:16px"><h2 class="s">Your evacuation route</h2><div class="map">'+campusMap('user',{highlight:a.place,assembly:true,evac:a.place,resp:false,label:'Route from '+a.place+' to the assembly point on the main field'})+'</div><p style="margin:12px 0 0;color:#33465B">Go to the assembly point on the main field and stay there until security says it is safe to return. The route on the map is a simple guide.</p></div>'}
+  h+='<div style="margin-top:auto;padding:16px 20px 24px;display:flex;flex-direction:column;gap:10px"><button class="btn teal red-ish" style="height:56px;font-size:18px;border-radius:12px" data-a="ackalert" data-v="'+a.id+'">'+(ok?'OK':'I am safe')+'</button>'+(ok?'':'<button class="btn outr" style="height:56px;font-size:18px;border-radius:12px" data-a="needhelp" data-v="'+a.id+'">I need help</button>')+'</div></div>';
+  return h;
+}
+function communityView(){
+  var p=profile();
+  if(!p.signedIn)return loginView();
+  if(ui.screen==='login')ui.screen='home';
+  if(['home','alerts','live'].indexOf(ui.screen)>-1){var pd=pending();if(pd){ui.screen='mass';ui.alertId=pd.id}}
+  return ({home:homeView,report:reportView,live:liveView,alerts:alertsView,mass:massView}[ui.screen]||homeView)();
+}
+
+/* ---------- staff views ---------- */
+function lockView(v){
+  var nm={officer:'Security officer',control:'Control room',hot:'Hotspots and history'}[v];
+  return '<div class="phone" style="max-width:420px;margin:30px auto;min-height:0;padding:24px;border-radius:14px;gap:12px"><h1 style="margin:0;font-size:24px">'+nm+'</h1><p class="mut" style="margin:0">Role-based access: only authorised staff can open this view. Demo PIN: <b>1234</b></p><input class="in" id="pin" type="text" inputmode="numeric" placeholder="PIN" autocomplete="off">'+(ui.pinErr?'<div style="color:#C8102E;font-weight:700">Wrong PIN</div>':'')+'<button class="btn ink" data-a="unlock">Unlock</button></div>';
+}
+function upill(i){
+  if(falseish(i))return '<span class="up l">Likely false alarm</span>';
+  var u=urg(i.sev);return '<span class="up '+(u==='High'?'h':u==='Medium'?'m':'l')+'">'+u+'</span>';
+}
+function chatPane(i,me,id,withQuick){
+  var h='<div class="card" style="display:flex;flex-direction:column;gap:8px"><b style="font-size:15px">Chat with the user</b><div class="chat" id="chatbox">'+msgBubbles(i,me)+'</div>';
+  if(isActive(i)){
+    if(withQuick)h+='<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="chip2" style="padding:6px 12px;font-size:14px" data-a="quick" data-v="Help is on the way. Stay where you are.">Help is on the way</button><button class="chip2" style="padding:6px 12px;font-size:14px" data-a="quick" data-v="Are you safe to talk? Reply with details.">Are you safe?</button><button class="chip2" style="padding:6px 12px;font-size:14px" data-a="quick" data-v="Move away from danger if you can.">Move away</button></div>';
+    h+='<div style="display:flex;gap:8px"><input class="in" id="'+id+'" type="text" placeholder="Message the user" style="border-radius:24px;padding:0 16px"><button class="send" data-a="osend" aria-label="Send">'+IC.send+'</button></div>';
+  }
+  return h+'</div>';
+}
+function officerView(){
+  var act=S.incidents.filter(function(i){return isActive(i)&&!i.sample}).sort(function(a,b){return b.sev-a.sev||a.created-b.created});
+  var closed=S.incidents.filter(function(i){return !isActive(i)&&!i.sample}).sort(function(a,b){return b.updated-a.updated}).slice(0,4);
+  if(!ui.sel||!byId(ui.sel)||(byId(ui.sel).sample))ui.sel=act[0]?act[0].id:(closed[0]?closed[0].id:null);
+  var h='<div class="sbar"><b>KNUST CampusGuard<span class="l"> / Security officer</span></b><div style="display:flex;gap:16px;align-items:center;font-size:15px"><span>'+act.length+' active incident'+(act.length===1?'':'s')+'</span><span class="sp">Status: Available</span></div></div><div class="staff">';
+  h+='<div class="col" style="flex:0 1 320px;min-width:260px"><h2 style="margin:0;font-size:18px">Incident queue</h2>';
+  if(!act.length&&!closed.length)h+='<div class="card mut">No incidents yet. Send an SOS in the Community app view and it will appear here.</div>';
+  act.concat(closed).forEach(function(i){
+    h+='<div role="button" tabindex="0" class="q'+(ui.sel===i.id?' sel':'')+(isActive(i)?'':' closed')+'" data-a="sel" data-v="'+i.id+'"><div class="t"><b style="font-size:16px">'+esc(lab(i))+': '+esc(i.place==='Not shared'?'location not shared':i.place)+'</b>'+upill(i)+'</div><div class="d">'+(i.reports>1?i.reports+' reports merged into 1. ':'')+(isActive(i)?esc(i.status)+'. ':esc(i.status)+'. ')+ago(i.created)+'.</div>'+(i.flags.length?'<div>'+i.flags.map(function(f){return '<span class="tag">'+esc(f)+'</span>'}).join('')+'</div>':'')+'</div>'});
+  h+='</div><div class="col" style="flex:999 1 420px;min-width:300px"><h2 style="margin:0;font-size:18px">Live map</h2><div class="map" data-map="officer">'+mapFor('officer')+'</div><div class="leg"><span><i style="background:#C8102E"></i>High</span><span><i style="background:#D98A00"></i>Medium</span><span><i style="background:#0B6E6E"></i>Low</span><span><i style="background:#0E1B2C;border-radius:3px"></i>Unit</span></div></div>';
+  var i=byId(ui.sel);
+  h+='<div class="col" style="flex:0 1 340px;min-width:280px">';
+  if(i){
+    h+='<h2 style="margin:0;font-size:18px">'+esc(lab(i))+': '+esc(i.place==='Not shared'?'location not shared':i.place)+'</h2><div class="mut">'+esc(i.id)+' | '+esc(i.reporter.anon?'Anonymous':i.reporter.name)+' ('+esc(i.reporter.kind)+')'+(i.gps?' | GPS '+i.gps.lat.toFixed(4)+', '+i.gps.lng.toFixed(4):'')+'</div>';
+    if(i.text)h+='<div class="card" style="font-size:15px">"'+esc(i.text)+'"</div>';
+    h+='<div class="card" style="display:flex;flex-direction:column;gap:8px"><b style="font-size:15px">AI triage summary</b><div style="font-size:15px;line-height:1.4;color:#33465B">Type: '+esc(lab(i).toLowerCase())+'. Urgency: '+urg(i.sev).toLowerCase()+'. Confidence: '+Math.round(i.conf*100)+'%. '+i.reasons.map(function(r){return esc(r)+'.'}).join(' ')+'</div>'+(i.flags.length?'<div>'+i.flags.map(function(f){return '<span class="tag">'+esc(f)+'</span>'}).join('')+'</div>':'')+'<div class="mut" style="font-size:13px">The AI only recommends. The officer decides.</div></div>';
+    if(i.status==='New'){
+      var sg=suggest(i);i.suggestion=sg;
+      h+='<div class="card" style="display:flex;flex-direction:column;gap:6px"><b style="font-size:15px">Recommended response</b><div style="font-size:15px;line-height:1.4;color:#33465B">'+esc(sg.why)+'</div></div>';
+      if(sg.responderId)h+='<button class="btn red" style="height:52px;border-radius:10px;font-size:17px" data-a="accept" data-v="'+i.id+'">Accept and dispatch '+esc(sg.name)+'</button>';
+      h+='<div class="grid2"><button class="btn out sm" data-a="pickopen">Choose another unit</button><button class="btn out sm" data-a="warn" data-v="'+i.id+'">Send area warning</button></div>';
+      if(ui.pick)h+='<div class="card" style="display:flex;gap:8px"><select class="slc" id="ovr">'+S.responders.filter(function(r){return r.status==='Free'}).map(function(r){return '<option value="'+r.id+'">'+esc(r.name)+'</option>'}).join('')+'</select><button class="btn ink" style="width:110px" data-a="override" data-v="'+i.id+'">Send</button></div>';
+    }else if(i.dispatch){
+      var r=S.responders.filter(function(x){return x.id===i.dispatch.responderId})[0];
+      h+='<div class="card" style="font-size:15px"><b>'+esc(r.name)+'</b> '+(i.status==='Dispatched'?'arrives in <b class="eta" data-arrive="'+r.arriveAt+'"></b>':i.status==='On scene'?'is on scene':'was sent')+(i.dispatch.override?' (officer override)':' (AI suggestion accepted)')+'</div>';
+    }
+    if(isActive(i)){h+='<div class="grid2"><button class="btn teal sm" data-a="resolve" data-v="'+i.id+'">Mark resolved</button><button class="btn out sm" data-a="falsea" data-v="'+i.id+'">False alarm</button></div>';if(i.status!=='New')h+='<button class="btn out sm" data-a="warn" data-v="'+i.id+'">Send area warning</button>'}
+    h+=chatPane(i,'officer','ochat',true);
+  }else h+='<div class="card mut">Select an incident.</div>';
+  return h+'</div></div>';
+}
+function controlView(){
+  var all=S.incidents,real=all.filter(function(i){return !i.sample});
+  var rt=all.filter(function(i){return i.firstResponseAt}).map(function(i){return (i.firstResponseAt-i.created)/60000});
+  var avg=rt.length?Math.round(rt.reduce(function(a,b){return a+b},0)/rt.length)+' min':'n/a';
+  var fa=all.filter(function(i){return i.status==='False alarm'||falseish(i)}).length,free=S.responders.filter(function(r){return r.status==='Free'}).length;
+  var h='<div class="sbar"><b>KNUST CampusGuard<span class="l"> / Control room</span></b><div class="tabs">'+[['over','Overview'],['audit','Audit log'],['data','Data']].map(function(t){return '<button class="'+(ui.cTab===t[0]?'on':'')+'" data-a="ctab" data-v="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</div></div><div class="sc">';
+  if(ui.cTab==='over'){
+    h+='<div class="mut">Figures include sample history. Arrival times are in demo time.</div><div class="stats"><div><b>'+real.filter(isActive).length+'</b><span>Active incidents</span></div><div><b>'+avg+'</b><span>Average arrival time</span></div><div><b>'+fa+'</b><span>False alarms filtered</span></div><div><b>'+free+' of '+S.responders.length+'</b><span>Units available</span></div></div>';
+    var d=ui.draft||{aud:'p:'+(byId(ui.sel)&&byId(ui.sel).place&&PLACE_LIST.indexOf(byId(ui.sel).place)>-1?byId(ui.sel).place:'Science Block'),type:'Fire evacuation'};
+    if(!d.msg)d.msg=defaultMsg(d.aud,d.type);ui.draft=d;
+    h+='<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start"><div class="panel" style="flex:1 1 360px;min-width:300px"><h2>Send a mass alert</h2>';
+    h+='<label class="fl">Who should receive it?<select class="slc" id="aud">'+PLACE_LIST.map(function(k){return '<option value="p:'+k+'"'+(d.aud==='p:'+k?' selected':'')+'>One building: '+k+' and nearby</option>'}).join('')+'<option value="campus"'+(d.aud==='campus'?' selected':'')+'>Everyone on campus</option></select></label>';
+    h+='<label class="fl">Alert type<select class="slc" id="atype">'+ATYPES.map(function(t){return '<option'+(d.type===t?' selected':'')+'>'+t+'</option>'}).join('')+'</select></label>';
+    h+='<label class="fl">Message<textarea class="ta" id="amsg" style="height:96px">'+esc(d.msg)+'</textarea></label>';
+    if(ui.preview)h+='<div class="card" style="background:#FFF3D6"><b>Preview</b><div style="margin-top:4px">'+esc(d.type)+' to '+(d.aud==='campus'?'everyone on campus':'people at '+esc(d.aud.slice(2)))+'.</div><div class="mut" style="margin-top:4px">'+esc(d.msg)+'</div><div class="grid2" style="margin-top:10px"><button class="btn red sm" data-a="sendalert">Send now</button><button class="btn out sm" data-a="editalert">Edit</button></div></div>';
+    else h+='<button class="btn red" style="height:50px;border-radius:10px;font-size:17px" data-a="preview">Preview and send alert</button>';
+    h+='</div><div class="panel" style="flex:2 1 520px;min-width:300px"><h2>Recent incidents</h2><table><thead><tr><th>Time</th><th>Type</th><th>Location</th><th>Urgency</th><th>Status</th><th>Responder</th></tr></thead><tbody>'+
+      all.slice().sort(function(a,b){return b.created-a.created}).slice(0,6).map(function(i){var r=i.dispatch?S.responders.filter(function(x){return x.id===i.dispatch.responderId})[0]:null;return '<tr><td>'+hhmm(i.created)+(i.sample?' (sample)':'')+'</td><td>'+esc(lab(i))+'</td><td>'+esc(i.place)+'</td><td>'+(urg(i.sev)==='High'?'<b style="color:#8F0B22">High</b>':urg(i.sev))+'</td><td>'+esc(i.status)+'</td><td>'+(r?esc(r.name):'None')+'</td></tr>'}).join('')+'</tbody></table></div></div>';
+  }else if(ui.cTab==='audit'){
+    h+='<div class="panel"><h2>Audit log</h2><div class="mut">Every action and every AI output is recorded.</div><table><thead><tr><th>Time</th><th>Who</th><th>Action</th><th>Detail</th></tr></thead><tbody>'+S.audit.slice(0,80).map(function(a){return '<tr><td>'+hhmm(a.t)+'</td><td>'+esc(a.actor)+'</td><td>'+esc(a.action)+'</td><td>'+esc(a.detail)+'</td></tr>'}).join('')+'</tbody></table>'+(S.audit.length?'':'<div class="mut">Nothing yet.</div>')+'</div>';
+  }else{
+    h+='<div class="panel"><h2>Data controls</h2><div class="mut">Retention keeps location data only as long as needed.</div><div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn out sm" style="width:auto;padding:0 16px" data-a="csv">Download incident log (CSV)</button><button class="btn out sm" style="width:auto;padding:0 16px" data-a="retain">Clear GPS of closed incidents</button><button class="btn red sm" style="width:auto;padding:0 16px;font-size:15px;border-radius:10px;height:46px" data-a="reset">Reset demo data</button></div></div>';
+  }
+  return h+'</div>';
+}
+function hotView(){
+  var types=['All types'],seen={};S.incidents.forEach(function(i){if(!seen[i.type]){seen[i.type]=1;types.push(i.type)}});
+  var f=S.incidents.filter(function(i){return i.place!=='Not shared'&&bandOf(i.created)===ui.hBand&&(ui.hType==='All types'||i.type===ui.hType)});
+  var cnt={};f.forEach(function(i){cnt[i.place]=(cnt[i.place]||0)+1});
+  var order=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]}),mx=order.length?cnt[order[0]]:0,heat={};
+  order.forEach(function(n){if(!L2(n))return;heat[n]={n:cnt[n],level:(cnt[n]>=2&&cnt[n]>=mx*.7)?'high':'warm'}});
+  function L2(n){return !!LAY.hot.b[n]}
+  var h='<div class="sbar"><b>KNUST CampusGuard<span class="l"> / Hotspots and history</span></b><span>For patrol planning</span></div><div class="sc"><div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><b style="font-size:15px">Time of day</b>'
+   +['Night','Evening','Daytime'].map(function(b){return '<button class="chip2 ink'+(ui.hBand===b?' on':'')+'" data-a="hband" data-v="'+b+'">'+b+'</button>'}).join('')
+   +'<b style="font-size:15px;margin-left:16px">Incident type</b><select class="slc" id="htype" style="width:auto;min-width:160px;height:42px;border-radius:20px">'+types.map(function(t){return '<option'+(ui.hType===t?' selected':'')+'>'+esc(t)+'</option>'}).join('')+'</select></div>';
+  h+='<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start"><div style="flex:2 1 520px;min-width:300px"><div class="map">'+campusMap('hot',{heat:heat,resp:false,label:'Campus map with past incident hotspots for '+ui.hBand.toLowerCase()})+'</div><div class="leg"><span><i style="background:#C8102E"></i>Most past incidents</span><span><i style="background:#D98A00"></i>Some past incidents</span><span>Mostly sample data</span></div></div>';
+  h+='<div style="flex:1 1 320px;min-width:280px;display:flex;flex-direction:column;gap:12px"><div class="panel" style="gap:8px"><h2 style="font-size:18px">Suggested patrol focus: '+ui.hBand.toLowerCase()+'</h2>'+(order.length?order.slice(0,3).map(function(n,k){return '<div style="font-size:15px;color:#33465B"><b style="color:#0E1B2C">'+(k+1)+'. '+esc(n)+'.</b> '+cnt[n]+' past incident'+(cnt[n]>1?'s':'')+' at this time of day.</div>'}).join(''):'<div class="mut">No past incidents match this filter.</div>')+'</div><div class="teal-note" style="font-size:14px;display:block">Demo prediction: these areas come from simple counts of past incident records. A real system would train a model on much more data. It is a guide for planning patrols, not a certainty.</div></div></div>';
+  h+='<div class="panel"><h2>Incident history</h2><table style="min-width:520px"><thead><tr><th>Date</th><th>Type</th><th>Location</th><th>Urgency</th><th>Time to arrival</th><th>Outcome</th></tr></thead><tbody>'+S.incidents.slice().sort(function(a,b){return b.created-a.created}).slice(0,8).map(function(i){var dd=Math.round((new Date().setHours(0,0,0,0)-new Date(i.created).setHours(0,0,0,0))/86400000);return '<tr><td>'+(dd<=0?'Today':dd===1?'Yesterday':dd+' days ago')+'</td><td>'+esc(lab(i))+'</td><td>'+esc(i.place)+'</td><td>'+urg(i.sev)+'</td><td>'+(i.firstResponseAt?Math.max(1,Math.round((i.firstResponseAt-i.created)/60000))+' min':'-')+'</td><td>'+esc(i.status==='Resolved'?'Resolved':i.status)+'</td></tr>'}).join('')+'</tbody></table></div></div>';
+  return h;
+}
+
+/* ---------- render ---------- */
+var VIEWS=[['app','Community app'],['officer','Officer'],['control','Control room'],['hot','Hotspots']];
+function render(){
+  var keep={},act=document.activeElement,aid=act&&act.id,ss=null,se=null;
+  try{ss=act.selectionStart;se=act.selectionEnd}catch(e){}
+  document.querySelectorAll('#app input[id],#app textarea[id],#app select[id]').forEach(function(n){keep[n.id]=n.type==='checkbox'?n.checked:n.value});
+  var cb=$('chatbox'),st=cb?cb.scrollTop:0,wasBottom=cb?(cb.scrollHeight-cb.scrollTop-cb.clientHeight<30):true;
+  $('swb').innerHTML=VIEWS.map(function(v){return '<button class="'+(ui.view===v[0]?'on':'')+'" data-a="view" data-v="'+v[0]+'">'+v[1]+'</button>'}).join('');
+  var h;
+  if(ui.view==='app')h=communityView();
+  else if(!ui.unlocked[ui.view])h=lockView(ui.view);
+  else h=ui.view==='officer'?officerView():ui.view==='control'?controlView():hotView();
+  $('app').innerHTML=h;
+  Object.keys(keep).forEach(function(id){var n=$(id);if(!n)return;if(n.type==='checkbox')n.checked=keep[id];else if(n.type!=='file')n.value=keep[id]});
+  var c2=$('chatbox');if(c2)c2.scrollTop=wasBottom?c2.scrollHeight:st;
+  if(aid){var n2=$(aid);if(n2){n2.focus();try{n2.setSelectionRange(ss,se)}catch(e){}}}
+  tick();
+}
+function tick(){
+  document.querySelectorAll('.eta').forEach(function(n){var s=Math.max(0,Math.round((+n.dataset.arrive-now())/1000));n.textContent=s+' s (demo time)'});
+  document.querySelectorAll('[data-map]').forEach(function(n){n.innerHTML=mapFor(n.dataset.map)});
+}
+function val(id){var n=$(id);return n?n.value:''}
+function chk(id){var n=$(id);return n?n.checked:false}
+function syncProfile(){
+  if(!$('pconsent'))return;
+  var p=profile();p.consent=chk('pconsent');p.place=val('pplace');p.notify=chk('pnotify');p.contact=val('pcontact');saveProfile(p);
+}
+function syncDraft(){
+  if(!$('amsg'))return;ui.draft={aud:val('aud'),type:val('atype'),msg:val('amsg')};
+}
+document.addEventListener('change',function(e){var id=e.target.id;
+  if(/^p(consent|place|notify|contact)$/.test(id)){syncProfile();render()}
+  else if(id==='aud'||id==='atype'){var d={aud:val('aud'),type:val('atype')};if(!ui.msgEdited)d.msg=defaultMsg(d.aud,d.type);else d.msg=val('amsg');ui.draft=d;$('amsg').value=d.msg;ui.preview=false;render()}
+  else if(id==='htype'){ui.hType=val('htype');render()}});
+document.addEventListener('input',function(e){var id=e.target.id;if(id==='pcontact')syncProfile();if(id==='amsg'){ui.msgEdited=true;syncDraft()}});
+document.addEventListener('keydown',function(e){
+  if(e.target.id==='sosbtn'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();sosNow();return}
+  if(e.key!=='Enter')return;var id=e.target.id;
+  if(id==='chatIn')act('usend');else if(id==='ochat')act('osend');else if(id==='botIn')act('bot');else if(id==='pin')act('unlock');else if(id==='lid'||id==='lpw')act('signin')});
+document.addEventListener('click',function(e){
+  if(e.target.closest('#sosbtn')){if(!ui.holdDone)toast('Press and hold for 3 seconds');return}
+  var t=e.target.closest('[data-a]');if(!t)return;act(t.dataset.a,t.dataset.v)});
+document.addEventListener('contextmenu',function(e){if(e.target.closest('#sosbtn'))e.preventDefault()});
+document.addEventListener('pointerdown',function(e){if(!e.target.closest('#sosbtn'))return;ui.holdDone=false;stopHold();var t0=now(),b=$('sosbtn');
+  ui.hold=setInterval(function(){var b2=$('sosbtn');if(!b2){stopHold();return}var el=now()-t0;if(el>=3000){stopHold();ui.holdDone=true;sosNow();return}b2.textContent=String(Math.ceil((3000-el)/1000))},100);});
+function stopHold(){if(ui.hold){clearInterval(ui.hold);ui.hold=null}var b=$('sosbtn');if(b)b.textContent='SOS'}
+document.addEventListener('pointerup',function(){if(ui.hold)stopHold()});
+document.addEventListener('pointercancel',function(){if(ui.hold)stopHold()});
+function sosNow(){syncProfile();submitAlert(null,'',false,{})}
+function act(a,v){
+  if(a==='view'){ui.view=v;ui.pinErr=false;render();return}
+  if(a==='unlock'){if(val('pin')==='1234'){ui.unlocked={officer:true,control:true,hot:true};try{sessionStorage.setItem(NKEY,JSON.stringify(ui.unlocked))}catch(e){}log('Staff','Signed in',ui.view);save();ui.pinErr=false}else ui.pinErr=true;render();return}
+  if(a==='signin'){var p=profile();var id=val('lid').trim();p.signedIn=true;p.id=id||'student';p.name=id?('Index '+id):'';p.kind='Student';saveProfile(p);ui.screen='home';render();return}
+  if(a==='guest'){var g=profile();g.signedIn=true;g.id='guest';g.name='Guest';g.kind='Guest';saveProfile(g);ui.screen='home';render();return}
+  if(a==='signout'){var q=profile();q.signedIn=false;saveProfile(q);ui.screen='home';ui.locSheet=false;render();return}
+  if(a==='go'){ui.screen=v;render();return}
+  if(a==='locsheet'){ui.locSheet=!ui.locSheet;render();return}
+  if(a==='report'){ui.cat=v;ui.screen='report';render();return}
+  if(a==='cat'){ui.cat=v==='Not sure'?null:(ui.cat===v?null:v);render();return}
+  if(a==='voice'){ui.voice=!ui.voice;render();return}
+  if(a==='photo'){ui.photo=!ui.photo;render();return}
+  if(a==='send'){syncProfile();var tx=val('desc');if(!ui.cat&&!tx.trim()){toast('Pick a category or describe what is happening');return}
+    var an=chk('anon'),ex={photo:ui.photo,voice:ui.voice};ui.cat=ui.cat;var c=ui.cat;ui.cat=null;ui.voice=false;ui.photo=false;$('desc').value='';submitAlert(c,tx,an,ex);return}
+  if(a==='gps'){syncProfile();if(!profile().consent){toast('Turn on location sharing first');return}
+    if(!navigator.geolocation){toast('GPS is not available here. Choose your place instead.');return}
+    navigator.geolocation.getCurrentPosition(function(pos){ui.gps={lat:pos.coords.latitude,lng:pos.coords.longitude};render()},function(){toast('GPS was blocked or unavailable. Choose your place instead.')},{timeout:8000});return}
+  if(a==='botopen'){ui.botOpen=!ui.botOpen;render();return}
+  if(a==='bot'){var qq=val('botIn');if(qq.trim()){ui.bot={q:qq,a:botAsk(qq)};$('botIn').value='';render()}return}
+  if(a==='usend'){var my=sget(MKEY),t1=val('chatIn');if(my&&t1.trim()){$('chatIn').value='';say(my,'user',t1)}return}
+  if(a==='call'){toast('Demo: this would call the campus security line.');return}
+  if(a==='safe'){var m=myInc();if(!m)return;var young=now()-m.created<30000&&m.status==='New'&&m.reports===1;
+    if(young){m.status='False alarm';m.resolvedAt=now();m.flags.push('Cancelled by user');m.msgs.push({from:'system',text:'Alert cancelled by the user.',t:now()});log('User','Cancelled alert quickly',m.id)}
+    else{if(m.flags.indexOf('User says they are safe')<0)m.flags.push('User says they are safe');m.msgs.push({from:'user',text:'I am safe now. Please confirm before closing.',t:now()});log('User','Said they are safe',m.id);toast('Security has been told you are safe. An officer will confirm.')}
+    save();render();return}
+  if(a==='closemine'){sdel(MKEY);ui.screen='home';render();return}
+  if(a==='alerts'){ui.screen='alerts';render();return}
+  if(a==='openalert'){ui.alertId=v;ui.screen='mass';render();return}
+  if(a==='ackalert'){ack(v);ui.screen='home';render();return}
+  if(a==='needhelp'){ack(v);var cur=S.alerts.filter(function(x){return x.id===v})[0];submitAlert(null,'I need help during the campus alert'+(cur&&cur.place?' ('+cur.place+')':''),false,{});return}
+  if(a==='sel'){ui.sel=v;ui.pick=false;render();return}
+  if(a==='accept'){var i=byId(v);if(i&&i.suggestion&&i.suggestion.responderId)dispatch(v,i.suggestion.responderId,false);return}
+  if(a==='pickopen'){ui.pick=!ui.pick;render();return}
+  if(a==='override'){var rid=val('ovr');if(rid)dispatch(v,rid,true);else toast('No free unit');return}
+  if(a==='resolve'){resolve(v,'Resolved');return}
+  if(a==='falsea'){resolve(v,'False alarm');return}
+  if(a==='quick'){say(ui.sel,'officer',v);return}
+  if(a==='osend'){var t2=val('ochat');if(ui.sel&&t2.trim()){$('ochat').value='';say(ui.sel,'officer',t2)}return}
+  if(a==='warn'){var w=byId(v),pl=w&&PLACE_LIST.indexOf(w.place)>-1?w.place:null,ty=w&&w.type==='Fire'?'Fire evacuation':(w&&w.type==='Threat'?'Security threat: stay indoors':'Hazard: avoid the area');
+    var aud=pl?'p:'+pl:'campus';ui.draft={aud:aud,type:ty,msg:defaultMsg(aud,ty)};ui.msgEdited=false;ui.preview=false;ui.cTab='over';ui.view='control';
+    if(!ui.unlocked.control){toast('Enter the PIN to open the control room')}render();return}
+  if(a==='ctab'){ui.cTab=v;render();return}
+  if(a==='preview'){syncDraft();if(!val('amsg').trim()){toast('Write a message first');return}ui.preview=true;render();return}
+  if(a==='editalert'){ui.preview=false;render();return}
+  if(a==='sendalert'){var d=ui.draft;if(!d)return;var pl2=d.aud.indexOf('p:')===0?d.aud.slice(2):null;
+    S.alerts.unshift({id:'AL-'+now(),t:now(),type:d.type,audience:pl2?'building':'campus',place:pl2,msg:d.msg});
+    log('Control room','Mass alert sent',d.type+(pl2?' ('+pl2+')':' (everyone)'));save();ui.preview=false;ui.draft=null;ui.msgEdited=false;toast('Alert sent (simulated)');render();return}
+  if(a==='hband'){ui.hBand=v;render();return}
+  if(a==='csv'){var rows=[['id','type','urgency','confidence','place','status','reports','created','first_response','resolved','sample']].concat(S.incidents.map(function(i){return [i.id,i.type,urg(i.sev),i.conf,i.place,i.status,i.reports,new Date(i.created).toISOString(),i.firstResponseAt?new Date(i.firstResponseAt).toISOString():'',i.resolvedAt?new Date(i.resolvedAt).toISOString():'',i.sample?'yes':'no']}));
+    var csv=rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(',')}).join('\n');
+    try{var a2=document.createElement('a');a2.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a2.download='campusguard_incidents.csv';document.body.appendChild(a2);a2.click();a2.remove();toast('Download requested. If nothing downloads, open the .html file on your computer.')}catch(e){toast('Download is not available here')}return}
+  if(a==='retain'){var n=0;S.incidents.forEach(function(i){if(!isActive(i)&&i.gps){i.gps=null;n++}});log('Control room','Retention applied',n+' GPS records cleared');save();toast(n+' GPS records cleared');render();return}
+  if(a==='reset'){S=seed();sdel(MKEY);sdel(AKEY);ui.sel=null;ui.draft=null;save();render();toast('Demo data reset');return}
+}
+var BOT=[
+ [/fire|smoke|burn/i,'If there is a fire: raise the alarm, leave by the nearest safe exit, stay low if there is smoke, do not use lifts, and do not go back for belongings. Then press SOS from a safe place.'],
+ [/bleed|blood|injur|faint|collaps|unconscious/i,'For a serious injury: stay with the person, press SOS, and do not move them unless they are in danger. For bleeding, press firmly on the wound with a clean cloth.'],
+ [/follow|harass|threat|unsafe|attack|assault/i,'If you feel unsafe: move to a lit, busy place, press SOS, and keep your phone with you. You can report anonymously.'],
+ [/steal|stolen|theft|lost|missing/i,'For theft: report it in the app with details and the place. Do not chase the person.'],
+ [/location|privacy|track/i,'Your live location is shared only while an alert is active and only if you allow it. Security officers can see it and every access is logged.'],
+ [/anonym/i,'Tick "Report anonymously". Officers will see the report but not your name.'],
+ [/hello|hi\b|help/i,'Hi. I can answer basic safety questions. In a real emergency, press and hold the red SOS button.']];
+function botAsk(q){for(var i=0;i<BOT.length;i++){if(BOT[i][0].test(q))return BOT[i][1]}return 'I do not have an answer for that in the demo. If it is urgent, press SOS.'}
+setInterval(function(){if(advance()){save();render()}else{tick();if(ui.view==='app'&&['home','alerts','live'].indexOf(ui.screen)>-1&&profile().signedIn&&pending())render()}},1000);
+render();
+})();
+</script>
+</body></html>
